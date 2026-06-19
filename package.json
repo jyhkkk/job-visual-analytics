@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preprocess": "PYTHONPATH=/Users/air/Desktop/可视化展示/job-visual-analytics/.python-packages /Users/air/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preprocess.py",
+    "preprocess": "python3 scripts/preprocess.py",
     "dev": "concurrently \"vite --host 127.0.0.1 --port 5174\" \"node server/index.js\"",
     "server": "node server/index.js",
     "build": "vite build",

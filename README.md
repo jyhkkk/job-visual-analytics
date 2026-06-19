@@ -1,12 +1,13 @@
 # 多变量招聘数据可视分析系统复现 MVP
 
-这是根据 `../复现设计文档.md` 实现的端到端复现 MVP，技术栈与原作品保持一致：React.js、D3.js、ECharts、Node express、Python、Excel、git。
+这是根据重庆大学唐葆程作品说明文档复现的多变量招聘数据可视分析系统，技术栈与原作品保持一致：React.js、D3.js、ECharts、Node/Express、Python、Excel、Git。
 
 ## 启动
 
+仓库已经包含预处理后的 `data/processed/dashboard.json`，所以首次运行不需要原始 Excel 文件：
+
 ```bash
 npm install
-npm run preprocess
 npm run dev
 ```
 
@@ -22,8 +23,6 @@ http://127.0.0.1:5174/
 - 后端 API/静态服务: `http://127.0.0.1:3001`
 
 如果 5174 被占用，Vite 会在终端打印新的可访问端口，以终端输出为准。
-
-`npm run preprocess` 会读取上级目录的 `JobWanted.xlsx`，生成 `data/processed/dashboard.json`。
 
 ## 构建后查看
 
@@ -44,9 +43,27 @@ http://127.0.0.1:3001
 open dist/index.html
 ```
 
-## 数据
+## 重新生成数据
 
-预处理脚本读取上级目录的 `JobWanted.xlsx`，输出 `data/processed/dashboard.json`。脚本复现了说明文档中的核心数据管线：
+只有在你需要从原始 Excel 重新生成数据时才需要运行预处理。先准备 Python 依赖：
+
+```bash
+python3 -m pip install pandas numpy openpyxl scikit-learn
+```
+
+默认读取仓库上级目录的 `JobWanted.xlsx`：
+
+```bash
+npm run preprocess
+```
+
+也可以显式指定 Excel 路径：
+
+```bash
+JOBWANTED_XLSX=/absolute/path/to/JobWanted.xlsx npm run preprocess
+```
+
+预处理脚本会输出 `data/processed/dashboard.json`。脚本复现了说明文档中的核心数据管线：
 
 - 薪酬归一化
 - 薪酬区间划分

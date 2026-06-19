@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import re
 from itertools import permutations
 from pathlib import Path
@@ -12,7 +13,7 @@ from sklearn.preprocessing import RobustScaler
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / "JobWanted.xlsx"
+SOURCE = Path(os.environ.get("JOBWANTED_XLSX", ROOT.parent / "JobWanted.xlsx"))
 OUTPUT = ROOT / "data" / "processed" / "dashboard.json"
 
 EDUCATION_LEVEL = {
