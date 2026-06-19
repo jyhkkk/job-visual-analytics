@@ -36,6 +36,14 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ error: error.message });
 });
 
-app.listen(port, "127.0.0.1", () => {
+const server = app.listen(port, "127.0.0.1", () => {
   console.log(`API server running at http://127.0.0.1:${port}`);
+});
+
+server.on("error", (error) => {
+  if (error.code === "EADDRINUSE") {
+    console.log(`API server at http://127.0.0.1:${port} is already running; reusing it.`);
+    process.exit(0);
+  }
+  throw error;
 });

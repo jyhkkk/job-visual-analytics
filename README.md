@@ -10,17 +10,39 @@ npm run preprocess
 npm run dev
 ```
 
-前端默认运行在 `http://127.0.0.1:5173`，后端 API 默认运行在 `http://127.0.0.1:3001`。
-`npm run preprocess` 使用 Codex bundled Python，以确保 `pandas`、`numpy` 和 `openpyxl` 可用。
+启动后打开终端里 Vite 打印的地址，默认是：
 
-## 构建
+```bash
+http://127.0.0.1:5174/
+```
+
+`npm run dev` 会同时启动两个服务：
+
+- 前端 Vite: `http://127.0.0.1:5174/`
+- 后端 API/静态服务: `http://127.0.0.1:3001`
+
+如果 5174 被占用，Vite 会在终端打印新的可访问端口，以终端输出为准。
+
+`npm run preprocess` 会读取上级目录的 `JobWanted.xlsx`，生成 `data/processed/dashboard.json`。
+
+## 构建后查看
 
 ```bash
 npm run build
 npm run server
 ```
 
-构建后可访问 `http://127.0.0.1:3001` 查看静态版本，`/api/dashboard` 返回预处理后的图表数据。
+然后访问：
+
+```bash
+http://127.0.0.1:3001
+```
+
+如果只想查看已经构建好的静态文件，也可以直接打开：
+
+```bash
+open dist/index.html
+```
 
 ## 数据
 
